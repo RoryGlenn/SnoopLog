@@ -1,12 +1,11 @@
-# Monitor Call
+Certainly! Here is the updated `README.md` file adjusted to reflect the new `SnoopLog` name change:
 
+---
 
-![Python package](https://github.com/yourusername/SnoopLog/actions/workflows/python-package.yml/badge.svg)
+```markdown
+# SnoopLog
 
-...
-
-
-`monitor_call` is a Python module designed to monitor and log calls to functions, methods, properties, and various callable objects. It records execution time, return values, exceptions, and caller information by writing detailed logs to a specified file.
+`SnoopLog` is a Python module designed to monitor and log calls to functions, methods, properties, and various callable objects. It records execution time, return values, exceptions, and caller information by writing detailed logs to a specified file.
 
 ## Features
 
@@ -29,20 +28,20 @@
 
 ## Installation
 
-Clone the repository or download the `monitor_call.py` file and place it in your project directory.
+Clone the repository or download the `snooplog.py` file and place it in your project directory.
 
 ```bash
-git clone https://github.com/yourusername/monitor_call.git
+git clone https://github.com/yourusername/SnoopLog.git
 ```
 
-Alternatively, copy `monitor_call.py` directly into your project.
+Alternatively, copy `snooplog.py` directly into your project.
 
 ## Usage
 
-Import the `monitor_call` decorator and apply it to the functions or classes you want to monitor.
+Import the `monitor_call` decorator from `snooplog` and apply it to the functions or classes you want to monitor.
 
 ```python
-from monitor_call import monitor_call
+from snooplog import monitor_call
 ```
 
 ### Monitoring a Function
@@ -79,7 +78,7 @@ def my_function(a, b):
 ## Example
 
 ```python
-from monitor_call import monitor_call
+from snooplog import monitor_call
 
 @monitor_call
 def compute_sum(a, b):
@@ -102,7 +101,7 @@ After running the above code, the `monitor_log.txt` file will contain detailed l
 
 ## Running Unit Tests
 
-The `test_monitor_call.py` file contains a comprehensive test suite to verify the functionality of `monitor_call.py`. To run the unit tests, follow these steps:
+The `test_snooplog.py` file contains a comprehensive test suite to verify the functionality of `snooplog.py`. To run the unit tests, follow these steps:
 
 1. **Install Dependencies**
 
@@ -117,7 +116,7 @@ The `test_monitor_call.py` file contains a comprehensive test suite to verify th
    Execute the test file using the `unittest` module.
 
    ```bash
-   python -m unittest test_monitor_call.py
+   python -m unittest test_snooplog.py
    ```
 
    **Expected Output:**
@@ -141,7 +140,7 @@ Contributions are welcome! Please follow these steps:
 2. **Clone Your Fork**
 
    ```bash
-   git clone https://github.com/yourusername/monitor_call.git
+   git clone https://github.com/yourusername/SnoopLog.git
    ```
 
 3. **Create a Feature Branch**
@@ -159,7 +158,7 @@ Contributions are welcome! Please follow these steps:
    Ensure all tests pass.
 
    ```bash
-   python -m unittest test_monitor_call.py
+   python -m unittest test_snooplog.py
    ```
 
 6. **Commit Changes**
@@ -183,3 +182,11 @@ Contributions are welcome! Please follow these steps:
 This project is licensed under the MIT License.
 
 ---
+
+**Note:** Replace `https://github.com/yourusername/SnoopLog.git` with the actual URL of your repository if you host the code on GitHub or any other version control platform.
+
+If you have any questions or need further assistance, feel free to open an issue or contact the maintainer.
+
+---
+
+Let me know if you need any more adjustments or have additional requests!
