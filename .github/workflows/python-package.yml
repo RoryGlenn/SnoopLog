@@ -46,7 +46,7 @@ jobs:
       - name: Lint with black
         run: |
           pip install black
-          black monitor_call.py
+          black .
 
       - name: Run tests
         run: |
