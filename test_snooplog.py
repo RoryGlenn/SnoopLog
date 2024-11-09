@@ -3,12 +3,10 @@
 import unittest
 import asyncio
 import functools
-import types
-import os
 import re
 from unittest.mock import patch, mock_open
-from monitor_call import monitor_call
-from typing import Any, Generator, List
+from snooplog import monitor_call
+from typing import Any, Generator
 
 
 class TestMonitorCall(unittest.TestCase):

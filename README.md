@@ -1,5 +1,11 @@
 # Monitor Call
 
+
+![Python package](https://github.com/yourusername/SnoopLog/actions/workflows/python-package.yml/badge.svg)
+
+...
+
+
 `monitor_call` is a Python module designed to monitor and log calls to functions, methods, properties, and various callable objects. It records execution time, return values, exceptions, and caller information by writing detailed logs to a specified file.
 
 ## Features

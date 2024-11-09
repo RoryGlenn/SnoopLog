@@ -1,4 +1,5 @@
-# monitor_call.py
+# SnoopLog `SnoopLog` is a Python module designed to monitor and log calls to functions, methods, properties, and various callable objects.
+
 
 import functools
 import inspect
@@ -715,4 +716,3 @@ def _get_function_type(func: Callable) -> str:
         return "Generator function"
     else:
         return "Function"
-
