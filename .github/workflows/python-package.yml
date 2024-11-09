@@ -43,10 +43,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Lint with flake8
+      - name: Lint with black
         run: |
-          pip install flake8
-          flake8 monitor_call.py
+          pip install black
+          black monitor_call.py
 
       - name: Run tests
         run: |
