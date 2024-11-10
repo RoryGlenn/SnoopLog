@@ -1,5 +1,3 @@
-Certainly! Here is the updated `README.md` file adjusted to reflect the new `SnoopLog` name change:
-
 ---
 
 ```markdown
