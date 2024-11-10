@@ -32,6 +32,7 @@ _wrap_generator(gen, func_name, file_path, record_func)
     Wraps a generator to log each yielded value and any exceptions raised during iteration.
 """
 
+import os
 import time
 import functools
 import inspect
@@ -65,17 +66,23 @@ def snoop(
         The decorated or modified version of `obj`.
     """
     if obj is None:
+
         def wrapper(func_or_class: Any) -> Any:
             return snoop(func_or_class, file_path=file_path, record_func=record_func)
+
         return wrapper
 
     if inspect.isclass(obj):
         for attr_name, attr_value in vars(obj).items():
             if isinstance(attr_value, staticmethod):
-                wrapped_static = snoop(attr_value.__func__, file_path=file_path, record_func=record_func)
+                wrapped_static = snoop(
+                    attr_value.__func__, file_path=file_path, record_func=record_func
+                )
                 setattr(obj, attr_name, staticmethod(wrapped_static))
             elif callable(attr_value):
-                decorated_attr = snoop(attr_value, file_path=file_path, record_func=record_func)
+                decorated_attr = snoop(
+                    attr_value, file_path=file_path, record_func=record_func
+                )
                 setattr(obj, attr_name, decorated_attr)
         return obj
     elif inspect.isfunction(obj) or inspect.ismethod(obj):
@@ -105,30 +112,40 @@ def _decorate_function(
         The wrapped function with logging capabilities.
     """
     if inspect.iscoroutinefunction(func):
+
         @functools.wraps(func)
         async def async_wrapper(*args: Any, **kwargs: Any) -> Any:
             start_time = time.perf_counter()
             try:
                 result = await func(*args, **kwargs)
                 exec_time = time.perf_counter() - start_time
-                record_data = _create_record_data(func, "Async function", args, kwargs, exec_time, result, None)
+                record_data = _create_record_data(
+                    func, "Async function", args, kwargs, exec_time, result, None
+                )
                 _handle_record(record_data, file_path, record_func)
                 return result
             except Exception as e:
                 exec_time = time.perf_counter() - start_time
-                record_data = _create_record_data(func, "Async function", args, kwargs, exec_time, None, e)
+                record_data = _create_record_data(
+                    func, "Async function", args, kwargs, exec_time, None, e
+                )
                 _handle_record(record_data, file_path, record_func)
                 raise
+
         return async_wrapper
 
     if inspect.isgeneratorfunction(func):
+
         @functools.wraps(func)
         def generator_wrapper(*args: Any, **kwargs: Any) -> Any:
             gen = func(*args, **kwargs)
             func_name = _get_func_name(func)
-            record_data = _create_record_data(func, "Generator function", args, kwargs, 0, gen, None)
+            record_data = _create_record_data(
+                func, "Generator function", args, kwargs, 0, gen, None
+            )
             _handle_record(record_data, file_path, record_func)
             return _wrap_generator(gen, func_name, file_path, record_func)
+
         return generator_wrapper
 
     @functools.wraps(func)
@@ -137,12 +154,16 @@ def _decorate_function(
         try:
             result = func(*args, **kwargs)
             exec_time = time.perf_counter() - start_time
-            record_data = _create_record_data(func, "Function", args, kwargs, exec_time, result, None)
+            record_data = _create_record_data(
+                func, "Function", args, kwargs, exec_time, result, None
+            )
             _handle_record(record_data, file_path, record_func)
             return result
         except Exception as e:
             exec_time = time.perf_counter() - start_time
-            record_data = _create_record_data(func, "Function", args, kwargs, exec_time, None, e)
+            record_data = _create_record_data(
+                func, "Function", args, kwargs, exec_time, None, e
+            )
             _handle_record(record_data, file_path, record_func)
             raise
 
@@ -211,27 +232,39 @@ def _get_func_name(func: Callable) -> str:
         Fully qualified name of the function.
     """
     func_module = getattr(func, "__module__", "unknown_module")
-    func_qualname = getattr(func, "__qualname__", getattr(func, "__name__", "unknown_function"))
+    func_qualname = getattr(
+        func, "__qualname__", getattr(func, "__name__", "unknown_function")
+    )
     return f"{func_module}.{func_qualname}"
 
 
 def _get_caller_info() -> str:
-    """
-    Retrieves information about the caller of a function.
+    try:
+        # Skip frames until we find one that is outside of monitor_call.py
+        frame = inspect.currentframe()
+        while frame:
+            frame = frame.f_back
+            if frame is None:
+                break
+            if frame.f_code.co_filename != __file__:
+                break
+        if frame is not None:
+            caller_info = inspect.getframeinfo(frame)
+            caller_name = caller_info.function
+            caller_file = os.path.relpath(caller_info.filename)
+            caller_line = caller_info.lineno
+        else:
+            # If unable to find such frame, set defaults
+            caller_name = "Unknown"
+            caller_file = "Unknown"
+            caller_line = 0
+    except Exception:
+        # If unable to retrieve caller info, set defaults
+        caller_name = "Unknown"
+        caller_file = "Unknown"
+        caller_line = 0
 
-    Returns
-    -------
-    str
-        A string describing the caller's function name, file, and line number.
-    """
-    stack = inspect.stack()
-    if len(stack) > 2:
-        caller_frame = stack[2]
-        caller_name = caller_frame.function
-        caller_file = caller_frame.filename
-        caller_line = caller_frame.lineno
-        return f"'{caller_name}' in {caller_file}:{caller_line}"
-    return "Unknown caller"
+    return f"'{caller_name}' in {caller_file}:{caller_line}"
 
 
 def _handle_record(
@@ -297,6 +330,7 @@ def _format_log_message(record_data: dict) -> str:
             f"Arguments: {all_args}\n"
             f"Execution time: {exec_time}\n"
             f"Return value: {return_value!r}"
+            "\n"
         )
     return log_message
 

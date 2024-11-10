@@ -158,3 +158,9 @@ dist/
 
 # Local git configuration
 .gitconfig
+
+
+special_stuff.py
+special.py
+snooplog.txt
+custom_log.txt

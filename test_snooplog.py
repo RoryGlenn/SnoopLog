@@ -32,6 +32,7 @@ class TestSnoopLog(unittest.TestCase):
         Tests logging of a synchronous function, verifying that execution time
         and return values are correctly recorded in the log file.
         """
+
         @snoop
         def add(a, b):
             return a + b
@@ -51,6 +52,7 @@ class TestSnoopLog(unittest.TestCase):
         Tests logging of an asynchronous function to ensure that execution time
         and return values are logged correctly.
         """
+
         @snoop
         async def add_async(a, b):
             await asyncio.sleep(0.1)
@@ -84,6 +86,7 @@ class TestSnoopLog(unittest.TestCase):
         Tests that exceptions raised in a synchronous function are correctly
         logged and handled.
         """
+
         @snoop
         def fail():
             raise ValueError("Test exception")
@@ -95,6 +98,7 @@ class TestSnoopLog(unittest.TestCase):
         """
         Ensures that exceptions raised in an asynchronous function are logged correctly.
         """
+
         @snoop
         async def fail_async():
             await asyncio.sleep(0.1)
@@ -111,6 +115,7 @@ class TestSnoopLog(unittest.TestCase):
         Tests logging of a generator function to ensure that yielded values
         are recorded correctly.
         """
+
         @snoop
         def count_up_to(n):
             for i in range(n):
@@ -124,6 +129,7 @@ class TestSnoopLog(unittest.TestCase):
         """
         Verifies that instances of callable classes can be decorated and monitored.
         """
+
         class Multiplier:
             @snoop
             def __call__(self, x, y):
@@ -138,6 +144,7 @@ class TestSnoopLog(unittest.TestCase):
         Tests class, static, and instance methods within a decorated class,
         ensuring they are monitored and logged correctly.
         """
+
         @snoop
         class Calculator:
             @classmethod
@@ -160,6 +167,7 @@ class TestSnoopLog(unittest.TestCase):
         """
         Verifies that partial functions decorated with snoop can be monitored.
         """
+
         def add(a, b):
             return a + b
 
@@ -173,6 +181,7 @@ class TestSnoopLog(unittest.TestCase):
         """
         Tests logging to a custom file path to ensure that the correct file is used.
         """
+
         @snoop(file_path="custom_log.txt")
         def add(a, b):
             return a + b
@@ -199,6 +208,7 @@ class TestSnoopLog(unittest.TestCase):
         Verifies that a faulty custom record function does not interfere with
         the execution of the main function.
         """
+
         def faulty_recorder(record_data):
             raise RuntimeError("Faulty recorder")
 
@@ -213,6 +223,7 @@ class TestSnoopLog(unittest.TestCase):
         """
         Tests that function calls return the expected record data structure.
         """
+
         @snoop
         def sample_func(x):
             return x
@@ -224,6 +235,7 @@ class TestSnoopLog(unittest.TestCase):
         """
         Verifies that _get_func_name retrieves the correct function name.
         """
+
         def sample_func():
             pass
 
@@ -254,6 +266,7 @@ class TestSnoopLog(unittest.TestCase):
         Ensures that _wrap_generator correctly handles and logs exceptions
         raised within generator functions.
         """
+
         def generator_func():
             yield 1
             raise ValueError("Test exception")
@@ -268,6 +281,7 @@ class TestSnoopLog(unittest.TestCase):
         """
         Tests that the snoop decorator correctly handles functions with decorator arguments.
         """
+
         @snoop(file_path="custom_log.txt")
         def sample_func(x):
             return x

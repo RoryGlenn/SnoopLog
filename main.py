@@ -1,14 +1,10 @@
-import snooplog
+from special import sum, special_stuff
 
 
-@snooplog.snoop
-def sum(a, b):
-    return a + b
-
-
-def main():
-    sum(1, 2)
+def ss():
+    special_stuff()
 
 
 if __name__ == "__main__":
-    main()
+    special_stuff()
+    ss()
