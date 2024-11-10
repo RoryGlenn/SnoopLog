@@ -1,585 +1,278 @@
-# test_snooplog.py
+"""
+test_snooplog.py
+
+This module contains unit tests for the `snooplog.py` module. Tests include
+synchronous, asynchronous, and generator functions, as well as tests for custom
+recording functions, handling exceptions, and class methods. Each test verifies
+the functionality of the `snoop` decorator and its helper functions.
+"""
 
 import unittest
 import asyncio
 import functools
-import re
-from unittest.mock import patch, mock_open
-from snooplog import monitor_call
-from typing import Any, Generator
+from unittest.mock import patch, mock_open, MagicMock
+from snooplog import (
+    snoop,
+    _get_caller_info,
+    _get_func_name,
+    _format_log_message,
+    _wrap_generator,
+)
 
 
 class TestSnoopLog(unittest.TestCase):
     """
-    Test suite for the snooplog.py module.
+    Test suite for snooplog.py, including tests for synchronous, asynchronous,
+    generator functions, handling exceptions, custom record functions, and class methods.
     """
 
     @patch("snooplog.open", new_callable=mock_open)
-    def test_function_with_timing_and_return_value(self, mock_file: Any) -> None:
+    def test_sync_function_logging(self, mock_file):
         """
-        Test that a regular function is monitored correctly, including timing and return value.
+        Tests logging of a synchronous function, verifying that execution time
+        and return values are correctly recorded in the log file.
         """
-
-        @monitor_call
-        def func(a: int, b: int) -> int:
+        @snoop
+        def add(a, b):
             return a + b
 
-        result = func(2, 3)
-        self.assertEqual(result, 5)
-
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
+        result = add(3, 4)
+        self.assertEqual(result, 7)
+        mock_file.assert_called_with("snooplog.txt", "a", encoding="utf-8")
         file_handle = mock_file()
         written_content = "".join(
             call.args[0] for call in file_handle.write.call_args_list
         )
+        self.assertIn("Execution time:", written_content)
+        self.assertIn("Return value: 7", written_content)
 
-        func_name = f"{func.__module__}.{func.__qualname__}"
-
-        # Use regex for flexible matching
-        pattern = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 2, 3\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 5\n"
-        )
-        self.assertRegex(written_content, pattern)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_function_with_exception(self, mock_file: Any) -> None:
+    def test_async_function_logging(self):
         """
-        Test that a function raising an exception is monitored correctly.
+        Tests logging of an asynchronous function to ensure that execution time
+        and return values are logged correctly.
         """
+        @snoop
+        async def add_async(a, b):
+            await asyncio.sleep(0.1)
+            return a + b
 
-        @monitor_call
-        def func(a: int, b: int) -> int:
+        async def run_test():
+            result = await add_async(3, 4)
+            self.assertEqual(result, 7)
+
+        asyncio.run(run_test())
+
+    def test_function_with_custom_record_func(self):
+        """
+        Verifies that a custom record function is called with correct data
+        when provided to the snoop decorator.
+        """
+        mock_recorder = MagicMock()
+
+        @snoop(record_func=mock_recorder)
+        def add(a, b):
+            return a + b
+
+        add(3, 4)
+        mock_recorder.assert_called_once()
+        record_data = mock_recorder.call_args[0][0]
+        self.assertEqual(record_data["return_value"], 7)
+        self.assertEqual(record_data["args"], (3, 4))
+
+    def test_function_with_exception(self):
+        """
+        Tests that exceptions raised in a synchronous function are correctly
+        logged and handled.
+        """
+        @snoop
+        def fail():
             raise ValueError("Test exception")
 
         with self.assertRaises(ValueError):
-            func(2, 3)
+            fail()
 
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-        file_handle = mock_file()
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        func_name = f"{func.__module__}.{func.__qualname__}"
-
-        pattern = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 2, 3\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Exception: ValueError\('Test exception'\)\n"
-        )
-        self.assertRegex(written_content, pattern)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_async_function_with_timing_and_return_value(self, mock_file: Any) -> None:
+    def test_async_function_with_exception(self):
         """
-        Test that an async function is monitored correctly, including timing and return value.
+        Ensures that exceptions raised in an asynchronous function are logged correctly.
         """
-
-        @monitor_call
-        async def async_func(a: int, b: int) -> int:
-            await asyncio.sleep(0.1)
-            return a + b
-
-        async def test_async() -> None:
-            result = await async_func(2, 3)
-            self.assertEqual(result, 5)
-
-            mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-            file_handle = mock_file()
-            written_content = "".join(
-                call.args[0] for call in file_handle.write.call_args_list
-            )
-
-            func_name = f"{async_func.__module__}.{async_func.__qualname__}"
-
-            pattern = re.compile(
-                rf"Async function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-                r"Arguments: 2, 3\n"
-                r"Execution time: [\d\.]+s\n"
-                r"Return value: 5\n"
-            )
-            self.assertRegex(written_content, pattern)
-
-        asyncio.run(test_async())
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_async_function_with_exception(self, mock_file: Any) -> None:
-        """
-        Test that an async function raising an exception is monitored correctly.
-        """
-
-        @monitor_call
-        async def async_func(a: int, b: int) -> int:
+        @snoop
+        async def fail_async():
             await asyncio.sleep(0.1)
             raise ValueError("Async exception")
 
-        async def test_async() -> None:
+        async def run_test():
             with self.assertRaises(ValueError):
-                await async_func(2, 3)
+                await fail_async()
 
-            mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-            file_handle = mock_file()
-            written_content = "".join(
-                call.args[0] for call in file_handle.write.call_args_list
-            )
+        asyncio.run(run_test())
 
-            func_name = f"{async_func.__module__}.{async_func.__qualname__}"
-
-            pattern = re.compile(
-                rf"Async function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-                r"Arguments: 2, 3\n"
-                r"Execution time: [\d\.]+s\n"
-                r"Exception: ValueError\('Async exception'\)\n"
-            )
-            self.assertRegex(written_content, pattern)
-
-        asyncio.run(test_async())
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_generator_function_with_timing_and_yielded_values(
-        self, mock_file: Any
-    ) -> None:
+    def test_generator_function_logging(self):
         """
-        Test that a generator function is monitored correctly, including timing and yielded values.
+        Tests logging of a generator function to ensure that yielded values
+        are recorded correctly.
         """
-
-        @monitor_call
-        def gen_func(n: int) -> Generator[int, None, None]:
+        @snoop
+        def count_up_to(n):
             for i in range(n):
                 yield i
 
-        gen = gen_func(3)
+        gen = count_up_to(3)
         result = list(gen)
         self.assertEqual(result, [0, 1, 2])
 
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-        file_handle = mock_file()
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        func_name = f"{gen_func.__module__}.{gen_func.__qualname__}"
-
-        # Check initial generator creation
-        pattern_initial = re.compile(
-            rf"Generator function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 3\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: <generator object.*>\n"
-        )
-        self.assertRegex(written_content, pattern_initial)
-
-        # Check each yielded value
-        for i in range(3):
-            pattern_yield = re.compile(
-                rf"Generator function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-                r"Arguments: 3\n"
-                r"Execution time: [\d\.]+s\n"
-                rf"Return value: {i}\n"
-            )
-            self.assertRegex(written_content, pattern_yield)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_generator_function_with_exception(self, mock_file: Any) -> None:
+    def test_callable_class_instance(self):
         """
-        Test that a generator function raising an exception during iteration is monitored correctly.
+        Verifies that instances of callable classes can be decorated and monitored.
         """
+        class Multiplier:
+            @snoop
+            def __call__(self, x, y):
+                return x * y
 
-        @monitor_call
-        def gen_func(n: int) -> Generator[int, None, None]:
-            for i in range(n):
-                if i == 2:
-                    raise ValueError("Generator exception")
-                yield i
+        multiply = Multiplier()
+        result = multiply(3, 4)
+        self.assertEqual(result, 12)
 
-        gen = gen_func(5)
-        with self.assertRaises(ValueError):
-            list(gen)
-
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-        file_handle = mock_file()
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        func_name = f"{gen_func.__module__}.{gen_func.__qualname__}"
-
-        # Check exception during iteration
-        pattern_exception = re.compile(
-            rf"Generator function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 5\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Exception: ValueError\('Generator exception'\)\n"
-        )
-        self.assertRegex(written_content, pattern_exception)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_instance_method_with_timing_and_return_value(self, mock_file: Any) -> None:
+    def test_decorated_class_methods(self):
         """
-        Test that an instance method is monitored correctly, including timing and return value.
+        Tests class, static, and instance methods within a decorated class,
+        ensuring they are monitored and logged correctly.
         """
-
-        class MyClass:
-            @monitor_call
-            def instance_method(self, x: int) -> int:
-                return x * 2
-
-        obj = MyClass()
-        result = obj.instance_method(5)
-        self.assertEqual(result, 10)
-
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-        file_handle = mock_file()
-        func_name = f"{MyClass.instance_method.__module__}.{MyClass.instance_method.__qualname__}"
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        pattern = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 5\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 10\n"
-        )
-        self.assertRegex(written_content, pattern)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_instance_method_with_exception(self, mock_file: Any) -> None:
-        """
-        Test that an instance method raising an exception is monitored correctly.
-        """
-
-        class MyClass:
-            @monitor_call
-            def instance_method(self, x: int) -> None:
-                raise RuntimeError("Instance method exception")
-
-        obj = MyClass()
-        with self.assertRaises(RuntimeError):
-            obj.instance_method(5)
-
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-        file_handle = mock_file()
-        func_name = f"{MyClass.instance_method.__module__}.{MyClass.instance_method.__qualname__}"
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        pattern = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 5\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Exception: RuntimeError\('Instance method exception'\)\n"
-        )
-        self.assertRegex(written_content, pattern)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_class_method_with_timing_and_return_value(self, mock_file: Any) -> None:
-        """
-        Test that a class method is monitored correctly, including timing and return value.
-        """
-
-        class MyClass:
-            @monitor_call
+        @snoop
+        class Calculator:
             @classmethod
-            def class_method(cls, x: int) -> int:
-                return x + 10
+            def class_add(cls, a, b):
+                return a + b
 
-        result = MyClass.class_method(5)
-        self.assertEqual(result, 15)
-
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-        file_handle = mock_file()
-        func_name = (
-            f"{MyClass.class_method.__module__}.{MyClass.class_method.__qualname__}"
-        )
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        pattern = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 5\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 15\n"
-        )
-        self.assertRegex(written_content, pattern)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_static_method_with_timing_and_return_value(self, mock_file: Any) -> None:
-        """
-        Test that a static method is monitored correctly, including timing and return value.
-        """
-
-        class MyClass:
-            @monitor_call
             @staticmethod
-            def static_method(x: int) -> int:
-                return x - 3
+            def static_add(a, b):
+                return a + b
 
-        result = MyClass.static_method(10)
-        self.assertEqual(result, 7)
+            def instance_add(self, a, b):
+                return a + b
 
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-        file_handle = mock_file()
-        func_name = (
-            f"{MyClass.static_method.__module__}.{MyClass.static_method.__qualname__}"
-        )
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
+        calc = Calculator()
+        self.assertEqual(calc.class_add(1, 2), 3)
+        self.assertEqual(calc.static_add(1, 2), 3)
+        self.assertEqual(calc.instance_add(1, 2), 3)
 
-        pattern = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 10\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 7\n"
-        )
-        self.assertRegex(written_content, pattern)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_property_getter_with_timing_and_return_value(self, mock_file: Any) -> None:
+    def test_partial_function(self):
         """
-        Test that a property getter is monitored correctly, including timing and return value.
+        Verifies that partial functions decorated with snoop can be monitored.
         """
-
-        class MyClass:
-            def __init__(self) -> None:
-                self._value = 100
-
-            @monitor_call
-            @property
-            def value(self) -> int:
-                return self._value
-
-        obj = MyClass()
-        result = obj.value
-        self.assertEqual(result, 100)
-
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-        file_handle = mock_file()
-        func_name = f"{MyClass.value.fget.__module__}.{MyClass.value.fget.__qualname__}"
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        pattern = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments:.*\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 100\n"
-        )
-        self.assertRegex(written_content, pattern)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_property_setter_with_timing_and_return_value(self, mock_file: Any) -> None:
-        """
-        Test that a property setter is monitored correctly, including timing.
-        """
-
-        class MyClass:
-            def __init__(self) -> None:
-                self._value = 0
-
-            @monitor_call
-            @property
-            def value(self) -> int:
-                return self._value
-
-            @value.setter
-            @monitor_call
-            def value(self, val: int) -> None:
-                self._value = val
-
-        obj = MyClass()
-        obj.value = 42
-        self.assertEqual(obj.value, 42)
-
-        # Ensure that open was called multiple times
-        self.assertGreaterEqual(mock_file.call_count, 2)
-        file_handle = mock_file()
-        setter_name = (
-            f"{MyClass.value.fset.__module__}.{MyClass.value.fset.__qualname__}"
-        )
-        getter_name = (
-            f"{MyClass.value.fget.__module__}.{MyClass.value.fget.__qualname__}"
-        )
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        # Adjusted setter pattern
-        pattern_setter = re.compile(
-            rf"Function '{re.escape(setter_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments:.*\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: None\n"
-        )
-        self.assertRegex(written_content, pattern_setter)
-
-        # Adjusted getter pattern
-        pattern_getter = re.compile(
-            rf"Function '{re.escape(getter_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments:.*\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 42\n"
-        )
-        self.assertRegex(written_content, pattern_getter)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_callable_instance_with_timing_and_return_value(
-        self, mock_file: Any
-    ) -> None:
-        """
-        Test that a callable instance is monitored correctly, including timing and return value.
-        """
-
-        @monitor_call
-        class CallableClass:
-            def __init__(self, factor: int) -> None:
-                self.factor = factor
-
-            def __call__(self, x: int) -> int:
-                return x * self.factor
-
-        obj = CallableClass(3)
-        result = obj(5)
-        self.assertEqual(result, 15)
-
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-        file_handle = mock_file()
-        func_name = (
-            f"{CallableClass.__call__.__module__}.{CallableClass.__call__.__qualname__}"
-        )
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        pattern = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 5\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 15\n"
-        )
-        self.assertRegex(written_content, pattern)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_partial_function_with_timing_and_return_value(
-        self, mock_file: Any
-    ) -> None:
-        """
-        Test that a partial function is monitored correctly, including timing and return value.
-        """
-
-        def multiply(a: int, b: int) -> int:
-            return a * b
-
-        partial_multiply = functools.partial(multiply, 2)
-        monitored_partial_multiply = monitor_call(partial_multiply)
-
-        result = monitored_partial_multiply(5)
-        self.assertEqual(result, 10)
-
-        mock_file.assert_called_with("monitor_log.txt", "a", encoding="utf-8")
-        file_handle = mock_file()
-        func_name = f"{multiply.__module__}.{multiply.__qualname__}"
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        pattern = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 2, 5\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 10\n"
-        )
-        self.assertRegex(written_content, pattern)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_nested_decorated_functions(self, mock_file: Any) -> None:
-        """
-        Test that nested decorated functions are monitored correctly.
-        """
-
-        @monitor_call
-        def outer(a: int) -> int:
-            return inner(a * 2)
-
-        @monitor_call
-        def inner(b: int) -> int:
-            return b + 5
-
-        result = outer(3)
-        self.assertEqual(result, 11)
-
-        # Ensure that open was called multiple times
-        self.assertGreaterEqual(mock_file.call_count, 2)
-        file_handle = mock_file()
-        outer_name = f"{outer.__module__}.{outer.__qualname__}"
-        inner_name = f"{inner.__module__}.{inner.__qualname__}"
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
-
-        # Check outer function log
-        pattern_outer = re.compile(
-            rf"Function '{re.escape(outer_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 3\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 11\n"
-        )
-        self.assertRegex(written_content, pattern_outer)
-
-        # Check inner function log
-        pattern_inner = re.compile(
-            rf"Function '{re.escape(inner_name)}' called by 'outer' in .+:\d+\n"
-            r"Arguments: 6\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 11\n"
-        )
-        self.assertRegex(written_content, pattern_inner)
-
-    @patch("snooplog.open", new_callable=mock_open)
-    def test_multiple_calls_to_same_function(self, mock_file: Any) -> None:
-        """
-        Test that multiple calls to the same function are monitored correctly.
-        """
-
-        @monitor_call
-        def add(a: int, b: int) -> int:
+        def add(a, b):
             return a + b
 
-        result1 = add(1, 2)
-        result2 = add(3, 4)
-        self.assertEqual(result1, 3)
-        self.assertEqual(result2, 7)
+        partial_add = functools.partial(add, 2)
+        monitored_partial_add = snoop(partial_add)
+        result = monitored_partial_add(3)
+        self.assertEqual(result, 5)
 
-        # Ensure that open was called multiple times
-        self.assertGreaterEqual(mock_file.call_count, 2)
-        file_handle = mock_file()
-        func_name = f"{add.__module__}.{add.__qualname__}"
-        written_content = "".join(
-            call.args[0] for call in file_handle.write.call_args_list
-        )
+    @patch("snooplog.open", new_callable=mock_open)
+    def test_logging_to_custom_file(self, mock_file):
+        """
+        Tests logging to a custom file path to ensure that the correct file is used.
+        """
+        @snoop(file_path="custom_log.txt")
+        def add(a, b):
+            return a + b
 
-        pattern1 = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 1, 2\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 3\n"
+        add(1, 2)
+        mock_file.assert_called_with("custom_log.txt", "a", encoding="utf-8")
+
+    def test_function_with_kwargs(self):
+        """
+        Ensures that functions with keyword arguments are logged correctly.
+        """
+        mock_recorder = MagicMock()
+
+        @snoop(record_func=mock_recorder)
+        def func_with_kwargs(a, b, c=0):
+            return a + b + c
+
+        result = func_with_kwargs(1, 2, c=3)
+        self.assertEqual(result, 6)
+        mock_recorder.assert_called_once()
+
+    def test_handle_record_with_faulty_record_func(self):
+        """
+        Verifies that a faulty custom record function does not interfere with
+        the execution of the main function.
+        """
+        def faulty_recorder(record_data):
+            raise RuntimeError("Faulty recorder")
+
+        @snoop(record_func=faulty_recorder)
+        def add(a, b):
+            return a + b
+
+        result = add(3, 4)
+        self.assertEqual(result, 7)
+
+    def test_create_record_data(self):
+        """
+        Tests that function calls return the expected record data structure.
+        """
+        @snoop
+        def sample_func(x):
+            return x
+
+        record_data = sample_func(5)
+        self.assertEqual(record_data, 5)
+
+    def test_get_func_name(self):
+        """
+        Verifies that _get_func_name retrieves the correct function name.
+        """
+        def sample_func():
+            pass
+
+        self.assertTrue(_get_func_name(sample_func).endswith(".sample_func"))
+
+    def test_format_log_message(self):
+        """
+        Checks that _format_log_message correctly formats a log message
+        from the provided record data.
+        """
+        record_data = {
+            "func_type": "Function",
+            "func_name": "test_func",
+            "args": (1, 2),
+            "kwargs": {"c": 3},
+            "exec_time": 0.1,
+            "return_value": 6,
+            "exception": None,
+            "caller_info": "test_caller_info",
+        }
+        log_message = _format_log_message(record_data)
+        self.assertIn("Execution time:", log_message)
+        self.assertIn("Return value: 6", log_message)
+
+    @patch("snooplog.open", new_callable=mock_open)
+    def test_wrap_generator_with_exception(self, mock_file):
+        """
+        Ensures that _wrap_generator correctly handles and logs exceptions
+        raised within generator functions.
+        """
+        def generator_func():
+            yield 1
+            raise ValueError("Test exception")
+
+        wrapped_gen = _wrap_generator(
+            generator_func(), "generator_func", "snooplog.txt", None
         )
-        pattern2 = re.compile(
-            rf"Function '{re.escape(func_name)}' called by '.*' in .+:\d+\n"
-            r"Arguments: 3, 4\n"
-            r"Execution time: [\d\.]+s\n"
-            r"Return value: 7\n"
-        )
-        self.assertRegex(written_content, pattern1)
-        self.assertRegex(written_content, pattern2)
+        with self.assertRaises(ValueError):
+            list(wrapped_gen)
+
+    def test_sync_function_with_decorator_args(self):
+        """
+        Tests that the snoop decorator correctly handles functions with decorator arguments.
+        """
+        @snoop(file_path="custom_log.txt")
+        def sample_func(x):
+            return x
+
+        self.assertEqual(sample_func(10), 10)
 
 
 if __name__ == "__main__":

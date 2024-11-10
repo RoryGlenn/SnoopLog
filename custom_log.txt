@@ -1,0 +1,24 @@
+Function '__main__.TestSnoopLog.test_sync_function_with_decorator_args.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 10
+Execution time: 0.000001s
+Return value: 10
+Function '__main__.TestSnoopLog.test_sync_function_with_decorator_args.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 10
+Execution time: 0.000000s
+Return value: 10
+Function 'test_snooplog.TestSnoopLog.test_sync_function_with_decorator_args.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 10
+Execution time: 0.000001s
+Return value: 10
+Function '__main__.TestSnoopLog.test_sync_function_with_decorator_args.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 10
+Execution time: 0.000000s
+Return value: 10
+Function '__main__.TestSnoopLog.test_sync_function_with_decorator_args.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 10
+Execution time: 0.000014s
+Return value: 10
+Function '__main__.TestSnoopLog.test_sync_function_with_decorator_args.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:140
+Arguments: 10
+Execution time: 0.000000s
+Return value: 10

@@ -1,0 +1,332 @@
+Function '__main__.sum' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000000s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x77ecd7e09940>, 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function 'test_snooplog.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function 'test_snooplog.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <test_snooplog.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x743ee7258c10>, 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function 'test_snooplog.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function 'test_snooplog.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <test_snooplog.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x79745f69cbb0>, 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000014s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x7f89d9eb0d30>, 1, 2
+Execution time: 0.000021s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000014s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x7bd218fbfb20>, 1, 2
+Execution time: 0.000023s
+Return value: 3
+Async function '__main__.TestSnoopLog.test_async_function_logging.<locals>.add_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:56
+Arguments: 3, 4
+Execution time: 0.100228s
+Return value: 7
+Async function '__main__.TestSnoopLog.test_async_function_with_exception.<locals>.fail_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:63
+Arguments: 
+Execution time: 0.100222s
+Exception: ValueError('Async exception')
+Function '__main__.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier.__call__' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier object at 0x71aaba3717c0>, 3, 4
+Execution time: 0.000004s
+Return value: 12
+Function '__main__.TestSnoopLog.test_create_record_data.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 5
+Execution time: 0.000001s
+Return value: 5
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000000s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x71aaba3bd340>, 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function '__main__.TestSnoopLog.test_function_with_exception.<locals>.fail' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:98
+Arguments: 
+Execution time: 0.000002s
+Exception: ValueError('Test exception')
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'generator_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:76
+Arguments: 3
+Execution time: 0.000000s
+Return value: <generator object TestSnoopLog.test_generator_function_logging.<locals>.count_up_to at 0x71aaba1f6510>
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:82
+Arguments: 
+Execution time: 0.000000s
+Return value: 0
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:82
+Arguments: 
+Execution time: 0.000000s
+Return value: 1
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:82
+Arguments: 
+Execution time: 0.000000s
+Return value: 2
+Function 'unknown_module.unknown_function' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 3
+Execution time: 0.000001s
+Return value: 5
+Async function '__main__.TestSnoopLog.test_async_function_logging.<locals>.add_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:56
+Arguments: 3, 4
+Execution time: 0.100183s
+Return value: 7
+Async function '__main__.TestSnoopLog.test_async_function_with_exception.<locals>.fail_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:63
+Arguments: 
+Execution time: 0.100194s
+Exception: ValueError('Async exception')
+Function '__main__.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier.__call__' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier object at 0x7bbb65c33520>, 3, 4
+Execution time: 0.000003s
+Return value: 12
+Function '__main__.TestSnoopLog.test_create_record_data.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 5
+Execution time: 0.000001s
+Return value: 5
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x7bbb65c33a00>, 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function '__main__.TestSnoopLog.test_function_with_exception.<locals>.fail' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:98
+Arguments: 
+Execution time: 0.000001s
+Exception: ValueError('Test exception')
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'generator_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:76
+Arguments: 3
+Execution time: 0.000000s
+Return value: <generator object TestSnoopLog.test_generator_function_logging.<locals>.count_up_to at 0x7bbb65ab9510>
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:82
+Arguments: 
+Execution time: 0.000000s
+Return value: 0
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:82
+Arguments: 
+Execution time: 0.000000s
+Return value: 1
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:82
+Arguments: 
+Execution time: 0.000000s
+Return value: 2
+Function 'unknown_module.unknown_function' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 3
+Execution time: 0.000001s
+Return value: 5
+Async function 'test_snooplog.TestSnoopLog.test_async_function_logging.<locals>.add_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:56
+Arguments: 3, 4
+Execution time: 0.100243s
+Return value: 7
+Async function 'test_snooplog.TestSnoopLog.test_async_function_with_exception.<locals>.fail_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:63
+Arguments: 
+Execution time: 0.100197s
+Exception: ValueError('Async exception')
+Function 'test_snooplog.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier.__call__' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <test_snooplog.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier object at 0x7b4b68ea1ea0>, 3, 4
+Execution time: 0.000001s
+Return value: 12
+Function 'test_snooplog.TestSnoopLog.test_create_record_data.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 5
+Execution time: 0.000001s
+Return value: 5
+Function 'test_snooplog.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000004s
+Return value: 3
+Function 'test_snooplog.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <test_snooplog.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x7b4b68ea1cf0>, 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function 'test_snooplog.TestSnoopLog.test_function_with_exception.<locals>.fail' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:98
+Arguments: 
+Execution time: 0.000002s
+Exception: ValueError('Test exception')
+Generator function 'test_snooplog.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'generator_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:76
+Arguments: 3
+Execution time: 0.000000s
+Return value: <generator object TestSnoopLog.test_generator_function_logging.<locals>.count_up_to at 0x7b4b68f44900>
+Generator function 'test_snooplog.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:82
+Arguments: 
+Execution time: 0.000000s
+Return value: 0
+Generator function 'test_snooplog.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:82
+Arguments: 
+Execution time: 0.000000s
+Return value: 1
+Generator function 'test_snooplog.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:82
+Arguments: 
+Execution time: 0.000000s
+Return value: 2
+Function 'functools.unknown_function' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 3
+Execution time: 0.000001s
+Return value: 5
+Async function '__main__.TestSnoopLog.test_async_function_logging.<locals>.add_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:56
+Arguments: 3, 4
+Execution time: 0.100187s
+Return value: 7
+Async function '__main__.TestSnoopLog.test_async_function_with_exception.<locals>.fail_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:63
+Arguments: 
+Execution time: 0.100178s
+Exception: ValueError('Async exception')
+Function '__main__.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier.__call__' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier object at 0x73b4659dc190>, 3, 4
+Execution time: 0.000001s
+Return value: 12
+Function '__main__.TestSnoopLog.test_create_record_data.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 5
+Execution time: 0.000001s
+Return value: 5
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x73b4659dc580>, 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function '__main__.TestSnoopLog.test_function_with_exception.<locals>.fail' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:98
+Arguments: 
+Execution time: 0.000001s
+Exception: ValueError('Test exception')
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'generator_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:76
+Arguments: 3
+Execution time: 0.000000s
+Return value: <generator object TestSnoopLog.test_generator_function_logging.<locals>.count_up_to at 0x73b4658162e0>
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:90
+Arguments: 
+Execution time: 0.000000s
+Return value: 0
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:90
+Arguments: 
+Execution time: 0.000000s
+Return value: 1
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:90
+Arguments: 
+Execution time: 0.000000s
+Return value: 2
+Function 'unknown_module.unknown_function' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 3
+Execution time: 0.000001s
+Return value: 5
+Async function '__main__.TestSnoopLog.test_async_function_logging.<locals>.add_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:56
+Arguments: 3, 4
+Execution time: 0.100468s
+Return value: 7
+Async function '__main__.TestSnoopLog.test_async_function_with_exception.<locals>.fail_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:63
+Arguments: 
+Execution time: 0.100421s
+Exception: ValueError('Async exception')
+Function '__main__.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier.__call__' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier object at 0x73294fe68220>, 3, 4
+Execution time: 0.000027s
+Return value: 12
+Function '__main__.TestSnoopLog.test_create_record_data.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 5
+Execution time: 0.000032s
+Return value: 5
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 1, 2
+Execution time: 0.000014s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: <__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x73294fe46490>, 1, 2
+Execution time: 0.000021s
+Return value: 3
+Function '__main__.TestSnoopLog.test_function_with_exception.<locals>.fail' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:98
+Arguments: 
+Execution time: 0.000015s
+Exception: ValueError('Test exception')
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'generator_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:76
+Arguments: 3
+Execution time: 0.000000s
+Return value: <generator object TestSnoopLog.test_generator_function_logging.<locals>.count_up_to at 0x73294f562190>
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:90
+Arguments: 
+Execution time: 0.000000s
+Return value: 0
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:90
+Arguments: 
+Execution time: 0.000000s
+Return value: 1
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:90
+Arguments: 
+Execution time: 0.000000s
+Return value: 2
+Function 'unknown_module.unknown_function' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:91
+Arguments: 3
+Execution time: 0.000019s
+Return value: 5
+Async function '__main__.TestSnoopLog.test_async_function_logging.<locals>.add_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:114
+Arguments: 3, 4
+Execution time: 0.100176s
+Return value: 7
+Async function '__main__.TestSnoopLog.test_async_function_with_exception.<locals>.fail_async' called by 'async_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:119
+Arguments: 
+Execution time: 0.100177s
+Exception: ValueError('Async exception')
+Function '__main__.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier.__call__' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:140
+Arguments: <__main__.TestSnoopLog.test_callable_class_instance.<locals>.Multiplier object at 0x7b922c6b68e0>, 3, 4
+Execution time: 0.000001s
+Return value: 12
+Function '__main__.TestSnoopLog.test_create_record_data.<locals>.sample_func' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:140
+Arguments: 5
+Execution time: 0.000000s
+Return value: 5
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.static_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:140
+Arguments: 1, 2
+Execution time: 0.000000s
+Return value: 3
+Function '__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator.instance_add' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:140
+Arguments: <__main__.TestSnoopLog.test_decorated_class_methods.<locals>.Calculator object at 0x7b922c6b65b0>, 1, 2
+Execution time: 0.000001s
+Return value: 3
+Function '__main__.TestSnoopLog.test_function_with_exception.<locals>.fail' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:145
+Arguments: 
+Execution time: 0.000001s
+Exception: ValueError('Test exception')
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'generator_wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:129
+Arguments: 3
+Execution time: 0.000000s
+Return value: <generator object TestSnoopLog.test_generator_function_logging.<locals>.count_up_to at 0x7b922c4f6ba0>
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:120
+Arguments: 
+Execution time: 0.000000s
+Return value: 0
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:120
+Arguments: 
+Execution time: 0.000000s
+Return value: 1
+Generator function '__main__.TestSnoopLog.test_generator_function_logging.<locals>.count_up_to' called by 'test_generator_function_logging' in /home/rory/Desktop/SnoopLog/test_snooplog.py:120
+Arguments: 
+Execution time: 0.000000s
+Return value: 2
+Function 'unknown_module.unknown_function' called by 'wrapper' in /home/rory/Desktop/SnoopLog/snooplog.py:140
+Arguments: 3
+Execution time: 0.000001s
+Return value: 5
