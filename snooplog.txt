@@ -8,3 +8,23 @@ Arguments:
 Execution time: 0.000001s
 Return value: "Oh, you're special!"
 
+Function 'special.special_stuff' called by '<module>' in main.py:9
+Arguments: 
+Execution time: 0.000001s
+Return value: "Oh, you're special!"
+
+Function 'special.special_stuff' called by 'ss' in main.py:5
+Arguments: 
+Execution time: 0.000001s
+Return value: "Oh, you're special!"
+
+Function 'special.special_stuff' called by '<module>' in main.py:9
+Arguments: 
+Execution time: 0.000013s
+Return value: "Oh, you're special!"
+
+Function 'special.special_stuff' called by 'ss' in main.py:5
+Arguments: 
+Execution time: 0.000002s
+Return value: "Oh, you're special!"
+

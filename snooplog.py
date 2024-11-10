@@ -232,9 +232,8 @@ def _get_func_name(func: Callable) -> str:
         Fully qualified name of the function.
     """
     func_module = getattr(func, "__module__", "unknown_module")
-    func_qualname = getattr(
-        func, "__qualname__", getattr(func, "__name__", "unknown_function")
-    )
+    func_name = getattr(func, "__name__", "unknown_function")
+    func_qualname = getattr(func, "__qualname__", func_name)
     return f"{func_module}.{func_qualname}"
 
 
