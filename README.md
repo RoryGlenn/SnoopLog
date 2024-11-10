@@ -1,4 +1,3 @@
-```markdown
 # SnoopLog
 
 `SnoopLog` is a Python module designed to monitor and log calls to functions, methods, properties, and various callable objects. It records execution time, return values, exceptions, and caller information by writing detailed logs to a specified file.
@@ -182,4 +181,3 @@ This project is licensed under the MIT License.
 **Note:** Replace `https://github.com/yourusername/SnoopLog.git` with the actual URL of your repository if you host the code on GitHub or any other version control platform.
 
 If you have any questions or need further assistance, feel free to open an issue or contact the maintainer.
-```
