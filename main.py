@@ -78,7 +78,6 @@ def main():
     example_function_api_recorder(3, 4)
     example_function_json_recorder(2, 5)
 
-
     # Set up database connection and table (only needs to be done once)
     conn = sqlite3.connect("logs.db")
     cursor = conn.cursor()
@@ -96,7 +95,6 @@ def main():
     """
     )
     conn.commit()
-
 
 
 if __name__ == "__main__":
