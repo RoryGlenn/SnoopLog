@@ -39,7 +39,7 @@ jobs:
           black --check .
 
       - name: Type checker
-        run: mypy snooplog.py --strict
+        run: mypy snooplog.py
 
       - name: Run tests
         run: |

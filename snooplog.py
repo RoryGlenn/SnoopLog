@@ -36,7 +36,7 @@ import os
 import time
 import functools
 import inspect
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Optional, Dict, Tuple
 
 
 def snoop(
@@ -173,12 +173,12 @@ def _decorate_function(
 def _create_record_data(
     func: Callable,
     func_type: str,
-    args: tuple,
-    kwargs: dict,
+    args: Tuple,
+    kwargs: Dict,
     exec_time: float,
     return_value: Any,
     exception: Optional[Exception],
-) -> dict:
+) -> Dict:
     """
     Creates a dictionary containing data for a function call record.
 
@@ -188,9 +188,9 @@ def _create_record_data(
         The function being recorded.
     func_type : str
         Type of function (e.g., "Async function", "Function").
-    args : tuple
+    args : Tuple
         Positional arguments passed to the function.
-    kwargs : dict
+    kwargs : Dict
         Keyword arguments passed to the function.
     exec_time : float
         Execution time of the function in seconds.
@@ -201,7 +201,7 @@ def _create_record_data(
 
     Returns
     -------
-    dict
+    Dict
         Dictionary containing the function call record.
     """
     func_name = _get_func_name(func)
@@ -267,14 +267,14 @@ def _get_caller_info() -> str:
 
 
 def _handle_record(
-    record_data: dict, file_path: str, record_func: Optional[Callable]
+    record_data: Dict, file_path: str, record_func: Optional[Callable]
 ) -> None:
     """
     Handles the recording of function call data using a custom record function or logging to a file.
 
     Parameters
     ----------
-    record_data : dict
+    record_data : Dict
         The data to be recorded.
     file_path : str
         The path to the log file.
@@ -292,13 +292,13 @@ def _handle_record(
             f.write(log_message + "\n")
 
 
-def _format_log_message(record_data: dict) -> str:
+def _format_log_message(record_data: Dict) -> str:
     """
     Formats a log message from the record data.
 
     Parameters
     ----------
-    record_data : dict
+    record_data : Dict
         Dictionary containing function call record data.
 
     Returns
