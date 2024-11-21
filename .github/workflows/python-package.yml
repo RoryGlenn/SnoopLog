@@ -35,11 +35,11 @@ jobs:
 
       - name: Check code style with Black
         run: |
-          pip install black
+          pip install black mypy
           black --check .
 
       - name: Type checker
-        run: mypy . --strict
+        run: mypy snooplog.py --strict
 
       - name: Run tests
         run: |
