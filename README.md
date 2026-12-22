@@ -26,35 +26,35 @@
 Clone the repository or download the `snooplog.py` file and place it in your project directory.
 
 ```bash
-git clone https://github.com/yourusername/SnoopLog.git
+git clone https://github.com/RoryGlenn/SnoopLog.git
 ```
 
 Alternatively, copy `snooplog.py` directly into your project.
 
 ## Usage
 
-Import the `monitor_call` decorator from `snooplog` and apply it to the functions or classes you want to monitor.
+Import the `snoop` decorator from `snooplog` and apply it to the functions or classes you want to monitor.
 
 ```python
-from snooplog import monitor_call
+from snooplog import snoop
 ```
 
 ### Monitoring a Function
 
-Decorate a function with `@monitor_call` to enable monitoring.
+Decorate a function with `@snoop` to enable monitoring.
 
 ```python
-@monitor_call
+@snoop
 def my_function(a, b):
     return a + b
 ```
 
 ### Monitoring a Class
 
-Decorate a class with `@monitor_call` to monitor all its callable attributes (methods, properties, etc.).
+Decorate a class with `@snoop` to monitor all its callable attributes (methods, properties, etc.).
 
 ```python
-@monitor_call
+@snoop
 class MyClass:
     def method(self, x):
         return x * 2
@@ -65,7 +65,7 @@ class MyClass:
 You can specify a custom log file by passing the `file_path` parameter.
 
 ```python
-@monitor_call(file_path='custom_log.txt')
+@snoop(file_path='custom_log.txt')
 def my_function(a, b):
     return a + b
 ```
@@ -73,13 +73,13 @@ def my_function(a, b):
 ## Example
 
 ```python
-from snooplog import monitor_call
+from snooplog import snoop
 
-@monitor_call
+@snoop
 def compute_sum(a, b):
     return a + b
 
-@monitor_call
+@snoop
 class Calculator:
     def multiply(self, x, y):
         return x * y
@@ -92,37 +92,16 @@ calc = Calculator()
 product = calc.multiply(3, 4)
 ```
 
-After running the above code, the `monitor_log.txt` file will contain detailed logs of the calls, including execution time, arguments, return values, and caller information.
+After running the above code, the `snooplog.txt` file will contain detailed logs of the calls, including execution time, arguments, return values, and caller information.
 
 ## Running Unit Tests
 
-The `test_snooplog.py` file contains a comprehensive test suite to verify the functionality of `snooplog.py`. To run the unit tests, follow these steps:
+From the repository root, run the suite with Python 3.13, the version used by
+the project’s CI. The tests use Python’s standard library, including `asyncio`.
 
-1. **Install Dependencies**
-
-   Ensure that you have Python 3.7 or higher installed. Install any necessary packages (if not already installed).
-
-   ```bash
-   pip install asyncio
-   ```
-
-2. **Run Tests**
-
-   Execute the test file using the `unittest` module.
-
-   ```bash
-   python -m unittest test_snooplog.py
-   ```
-
-   **Expected Output:**
-
-   ```
-   ................................
-   ----------------------------------------------------------------------
-   Ran 16 tests in 0.250s
-
-   OK
-   ```
+```bash
+python -m unittest test_snooplog.py
+```
 
 ## Contributing
 
@@ -132,10 +111,11 @@ Contributions are welcome! Please follow these steps:
 
    Click the "Fork" button at the top right of the repository page.
 
-2. **Clone Your Fork**
+2. **Clone your fork with the signed-in GitHub CLI**
 
    ```bash
-   git clone https://github.com/yourusername/SnoopLog.git
+   gh repo clone "$(gh api user --jq .login)/SnoopLog"
+   cd SnoopLog
    ```
 
 3. **Create a Feature Branch**
@@ -175,9 +155,3 @@ Contributions are welcome! Please follow these steps:
 ## License
 
 This project is licensed under the MIT License.
-
----
-
-**Note:** Replace `https://github.com/yourusername/SnoopLog.git` with the actual URL of your repository if you host the code on GitHub or any other version control platform.
-
-If you have any questions or need further assistance, feel free to open an issue or contact the maintainer.
