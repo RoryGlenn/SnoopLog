@@ -81,8 +81,7 @@ def main():
     # Set up database connection and table (only needs to be done once)
     conn = sqlite3.connect("logs.db")
     cursor = conn.cursor()
-    cursor.execute(
-        """
+    cursor.execute("""
         CREATE TABLE IF NOT EXISTS function_logs (
             func_name TEXT,
             args TEXT,
@@ -92,8 +91,7 @@ def main():
             exception TEXT,
             caller_info TEXT
         )
-    """
-    )
+    """)
     conn.commit()
 
 
